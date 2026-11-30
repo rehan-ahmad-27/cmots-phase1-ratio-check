@@ -144,8 +144,8 @@
 
   .section-header-row {
     display: grid;
-    grid-template-columns: 44px minmax(240px, 1.4fr) minmax(115px, 1fr) minmax(115px, 1fr) 136px minmax(115px, 1fr) minmax(115px, 1fr) 136px;
-    min-width: 1100px;
+    grid-template-columns: 44px minmax(240px, 1.4fr) minmax(115px, 1fr) minmax(115px, 1fr) 152px minmax(115px, 1fr) minmax(115px, 1fr) 152px;
+    min-width: 1140px;
     background: var(--surface2);
     border-bottom: 1px solid var(--border);
   }
@@ -168,8 +168,8 @@
 
   .col-header-row {
     display: grid;
-    grid-template-columns: 44px minmax(240px, 1.4fr) minmax(115px, 1fr) minmax(115px, 1fr) 136px minmax(115px, 1fr) minmax(115px, 1fr) 136px;
-    min-width: 1100px;
+    grid-template-columns: 44px minmax(240px, 1.4fr) minmax(115px, 1fr) minmax(115px, 1fr) 152px minmax(115px, 1fr) minmax(115px, 1fr) 152px;
+    min-width: 1140px;
     background: var(--surface2);
     border-bottom: 2px solid var(--border);
   }
@@ -189,8 +189,8 @@
 
   .ratio-row {
     display: grid;
-    grid-template-columns: 44px minmax(240px, 1.4fr) minmax(115px, 1fr) minmax(115px, 1fr) 136px minmax(115px, 1fr) minmax(115px, 1fr) 136px;
-    min-width: 1100px;
+    grid-template-columns: 44px minmax(240px, 1.4fr) minmax(115px, 1fr) minmax(115px, 1fr) 152px minmax(115px, 1fr) minmax(115px, 1fr) 152px;
+    min-width: 1140px;
     border-bottom: 1px solid var(--border);
     transition: background 0.1s;
   }
@@ -468,7 +468,6 @@
   <div class="filter-group">
     <span class="filter-label">DATA</span>
     <span class="pill active" data-group="basis" data-val="TTM">TTM Sep-26</span>
-    <span class="pill"        data-group="basis" data-val="MAR26">Mar26 Annual</span>
   </div>
 </div>
 
@@ -872,21 +871,6 @@ function render() {
   var comp = COMPUTED[sym];
   var plat = PLATFORMS[sym][src];
   var sName = srcLabel(src);
-
-  // Mar26 Annual: data not yet fetched — show placeholder
-  if (state.basis === 'MAR26') {
-    document.getElementById('table-body').innerHTML =
-      '<div style="padding:48px;text-align:center;color:var(--muted);">' +
-      '<div style="font-size:28px;margin-bottom:12px;">📅</div>' +
-      '<div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;">Mar26 Annual data abhi fetch nahi hua</div>' +
-      '<div style="font-size:13px;">CMOTS <code style="background:var(--surface2);padding:2px 6px;border-radius:4px;">ProftandLoss</code> + <code style="background:var(--surface2);padding:2px 6px;border-radius:4px;">BalanceSheet</code> annual endpoints se data lana hoga.<br>Abhi sirf <strong>TTM Sep-26</strong> data available hai.</div>' +
-      '</div>';
-    document.getElementById('kpi-s-score').textContent = '—';
-    document.getElementById('kpi-c-score').textContent = '—';
-    document.getElementById('kpi-s-desc').innerHTML = '<strong>Standalone:</strong> Mar26 annual data pending';
-    document.getElementById('kpi-c-desc').innerHTML = '<strong>Consolidated:</strong> Mar26 annual data pending';
-    return;
-  }
 
   document.getElementById('col-plat-s').textContent = sName.toUpperCase();
   document.getElementById('col-plat-c').textContent = sName.toUpperCase();
