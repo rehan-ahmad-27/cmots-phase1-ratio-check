@@ -545,13 +545,13 @@
         <span>📈 1. Source of LTP (Last Traded Price)</span>
       </div>
       <div class="audit-item-body">
-        <div><strong>Primary Feed:</strong> NSE / BSE live market close feed (via real-time quote feed as of 30-Nov-2026).</div>
-        <div style="margin-top:4px;"><strong>Reason:</strong> Per MD Spec §6 Note <code>N1</code>, CMOTS has <em>no price API</em>, so LTP must come from our exchange feed.</div>
+        <div><strong>Primary Feed:</strong> <strong>NSE Bhavcopy</strong> (Official Daily Closing Bhavcopy File as of <strong>30-Nov-2026</strong>).</div>
+        <div style="margin-top:4px;"><strong>Reason:</strong> Per MD Spec §6 Note <code>N1</code>, CMOTS has <em>no price API</em>. Official closing LTP is taken directly from the NSE Bhavcopy (settled close prices).</div>
         <ul class="audit-list">
-          <li><code>RELIANCE</code>: ₹1,383.40</li>
-          <li><code>TCS</code>: ₹2,600.20</li>
-          <li><code>TATASTEEL</code>: ₹165.75</li>
-          <li><code>IDEA</code>: ₹11.64</li>
+          <li><code>RELIANCE</code>: ₹1,383.40 (NSE Bhavcopy Close)</li>
+          <li><code>TCS</code>: ₹2,600.20 (NSE Bhavcopy Close)</li>
+          <li><code>TATASTEEL</code>: ₹165.75 (NSE Bhavcopy Close)</li>
+          <li><code>IDEA</code>: ₹11.64 (NSE Bhavcopy Close)</li>
         </ul>
       </div>
     </div>
@@ -696,7 +696,7 @@ var PLATFORMS = {
 var RATIOS = [
   {
     id:'M1', num:'M1', name:'Market Cap',
-    formula:'LTP × Shares ÷ 10⁷  (₹ crore)',
+    formula:'LTP × Shares ÷ 10⁷  (₹ crore; LTP from NSE Bhavcopy)',
     getC: function(c) { return c.mcap_cr; },
     getS: function(c) { return c.mcap_cr; },
     platKey:'M1',
