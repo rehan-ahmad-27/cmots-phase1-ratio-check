@@ -259,6 +259,8 @@
 
   .cell-match { justify-content: center; padding: 14px 14px; }
 
+  .cell-dimmed { opacity: 0.18; filter: grayscale(1); }
+
   .cell-c-start { border-left: 2px solid var(--accent-dim); }
 
   .badge {
@@ -915,6 +917,9 @@ function render() {
     var naS = (isNW && nmIds.indexOf(r.id)>=0) ? 'NM' : '—';
     var naC = (isNW && nmIds.indexOf(r.id)>=0) ? 'NM' : '—';
 
+    var dimS = (state.status !== 'all' && clsS !== state.status) ? ' cell-dimmed' : '';
+    var dimC = (state.status !== 'all' && clsC !== state.status) ? ' cell-dimmed' : '';
+
     html += '<div class="ratio-row">';
     html +=   '<div class="cell cell-num">'+r.num+'</div>';
     html +=   '<div class="cell cell-label">';
@@ -922,13 +927,13 @@ function render() {
     html +=     '<span class="ratio-formula">'+r.formula+'</span>';
     html +=   '</div>';
     // Standalone
-    html +=   '<div class="cell cell-val'+(ourS==null?' na':'')+'" style="border-left:1px solid var(--border);">'+fmtVal(ourS,r,naS)+'</div>';
-    html +=   '<div class="cell cell-platform">'+platHtml(pv,r)+'</div>';
-    html +=   '<div class="cell cell-match">'+badgeHtml(clsS, ourS, pv)+'</div>';
+    html +=   '<div class="cell cell-val'+(ourS==null?' na':'')+dimS+'" style="border-left:1px solid var(--border);">'+fmtVal(ourS,r,naS)+'</div>';
+    html +=   '<div class="cell cell-platform'+dimS+'">'+platHtml(pv,r)+'</div>';
+    html +=   '<div class="cell cell-match'+dimS+'">'+badgeHtml(clsS, ourS, pv)+'</div>';
     // Consolidated
-    html +=   '<div class="cell cell-val'+(ourC==null?' na':'')+' cell-c-start">'+fmtVal(ourC,r,naC)+'</div>';
-    html +=   '<div class="cell cell-platform">'+platHtml(pv,r)+'</div>';
-    html +=   '<div class="cell cell-match">'+badgeHtml(clsC, ourC, pv)+'</div>';
+    html +=   '<div class="cell cell-val'+(ourC==null?' na':'')+' cell-c-start'+dimC+'">'+fmtVal(ourC,r,naC)+'</div>';
+    html +=   '<div class="cell cell-platform'+dimC+'">'+platHtml(pv,r)+'</div>';
+    html +=   '<div class="cell cell-match'+dimC+'">'+badgeHtml(clsC, ourC, pv)+'</div>';
     html += '</div>';
   }
 
