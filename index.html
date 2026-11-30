@@ -322,11 +322,18 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
   }
 
+  .crit-box:hover { background: #282d44; border-color: #4a5270; }
   .crit-box.crit-match { border-left: 3px solid var(--green); }
   .crit-box.crit-close { border-left: 3px solid var(--orange); }
   .crit-box.crit-alag  { border-left: 3px solid var(--red); }
+  .crit-box.active-match { border-color: var(--green); background: rgba(34,197,94,0.10); box-shadow: 0 0 0 1px var(--green); }
+  .crit-box.active-close { border-color: var(--orange); background: rgba(245,158,11,0.10); box-shadow: 0 0 0 1px var(--orange); }
+  .crit-box.active-alag  { border-color: var(--red); background: rgba(239,68,68,0.10); box-shadow: 0 0 0 1px var(--red); }
 
   .crit-badge-wrap {
     display: flex;
@@ -469,6 +476,14 @@
     <span class="filter-label">DATA</span>
     <span class="pill active" data-group="basis" data-val="TTM">TTM Sep-26</span>
   </div>
+
+  <div class="filter-group">
+    <span class="filter-label">FILTER</span>
+    <span class="pill active" data-group="status" data-val="all">All</span>
+    <span class="pill"        data-group="status" data-val="match">🟢 Match</span>
+    <span class="pill"        data-group="status" data-val="close">🟡 Close</span>
+    <span class="pill"        data-group="status" data-val="alag">🔴 Alag</span>
+  </div>
 </div>
 
 <!-- ══════════════════════════════════════════════════════
@@ -477,24 +492,24 @@
 <div class="criteria-card">
   <div class="criteria-header">
     <span class="criteria-title">📊 MATCH CRITERIA &amp; TOLERANCE THRESHOLDS</span>
-    <span class="criteria-sub">Formulas verified strictly per CMOTS Phase 1 MD Spec</span>
+    <span class="criteria-sub">Kisi bhi card par click karke table filter karein &bull; CMOTS Phase 1 MD Spec</span>
   </div>
   <div class="criteria-grid">
-    <div class="crit-box crit-match">
+    <div class="crit-box crit-match" data-status="match">
       <div class="crit-badge-wrap">
         <span class="badge badge-match">🟢 Match (Green)</span>
         <span class="crit-thresh">&le; &plusmn;1.0% diff</span>
       </div>
       <div class="crit-desc">Exact / identical formula match. Platform methodology ke saath 100% consistent.</div>
     </div>
-    <div class="crit-box crit-close">
+    <div class="crit-box crit-close" data-status="close">
       <div class="crit-badge-wrap">
         <span class="badge badge-close">🟡 Close (Yellow/Orange)</span>
         <span class="crit-thresh">&plusmn;1.0% to &plusmn;5.0% diff</span>
       </div>
       <div class="crit-desc">Minor platform timing / rounding tolerance (e.g. price sync timing, share count date).</div>
     </div>
-    <div class="crit-box crit-alag">
+    <div class="crit-box crit-alag" data-status="alag">
       <div class="crit-badge-wrap">
         <span class="badge badge-alag">🔴 Alag (Red)</span>
         <span class="crit-thresh">&gt; &plusmn;5.0% diff</span>
@@ -804,7 +819,7 @@ var RATIOS = [
   }
 ];
 
-var state = { source:'tijori', company:'RELIANCE', basis:'TTM' };
+var state = { source:'tijori', company:'RELIANCE', basis:'TTM', status:'all' };
 
 function classify(ours, plat, ratio) {
   if (ours == null || plat == null) return 'na';
@@ -891,6 +906,10 @@ function render() {
     if (ourC != null && pv != null) { totalC++; if(clsC==='match') matchC++; if(clsC==='close') closeC++; }
     if (ourS != null && pv != null) { totalS++; if(clsS==='match') matchS++; if(clsS==='close') closeS++; }
 
+    if (state.status !== 'all' && clsS !== state.status && clsC !== state.status) {
+      continue;
+    }
+
     var isNW = comp.flags.indexOf('negative_net_worth') >= 0;
     var nmIds = ['M4','M5','M7','M9'];
     var naS = (isNW && nmIds.indexOf(r.id)>=0) ? 'NM' : '—';
@@ -913,7 +932,22 @@ function render() {
     html += '</div>';
   }
 
+  if (!html) {
+    html = '<div style="padding:36px;text-align:center;color:var(--muted);">Is filter mein koi ratio nahi mila &nbsp;<span class="pill active" onclick="setStatusFilter(\'all\')" style="margin-left:8px;">Show All</span></div>';
+  }
+
   document.getElementById('table-body').innerHTML = html;
+
+  // Sync status pills & criteria cards
+  document.querySelectorAll('.pill[data-group="status"]').forEach(function(p){
+    p.classList.toggle('active', p.dataset.val === state.status);
+  });
+  document.querySelectorAll('.crit-box[data-status]').forEach(function(box){
+    box.classList.remove('active-match','active-close','active-alag');
+    if (box.dataset.status === state.status) {
+      box.classList.add('active-' + state.status);
+    }
+  });
 
   // KPI
   var pctS = totalS ? matchS/totalS : 0;
@@ -941,13 +975,29 @@ function render() {
   document.getElementById('kpi-c-desc').innerHTML = dC;
 }
 
+function setStatusFilter(val) {
+  state.status = (state.status === val && val !== 'all') ? 'all' : val;
+  render();
+}
+
 document.querySelectorAll('.pill[data-group]').forEach(function(el) {
   el.addEventListener('click', function() {
     var grp = el.dataset.group;
+    if (grp === 'status') {
+      state.status = el.dataset.val;
+      render();
+      return;
+    }
     document.querySelectorAll('.pill[data-group="'+grp+'"]').forEach(function(p){ p.classList.remove('active'); });
     el.classList.add('active');
     state[grp] = el.dataset.val;
     render();
+  });
+});
+
+document.querySelectorAll('.crit-box[data-status]').forEach(function(box) {
+  box.addEventListener('click', function() {
+    setStatusFilter(box.dataset.status);
   });
 });
 
