@@ -144,8 +144,8 @@
 
   .section-header-row {
     display: grid;
-    grid-template-columns: 44px minmax(240px, 1.4fr) minmax(115px, 1fr) minmax(115px, 1fr) 128px minmax(115px, 1fr) minmax(115px, 1fr) 128px;
-    min-width: 1080px;
+    grid-template-columns: 44px minmax(240px, 1.4fr) minmax(115px, 1fr) minmax(115px, 1fr) 136px minmax(115px, 1fr) minmax(115px, 1fr) 136px;
+    min-width: 1100px;
     background: var(--surface2);
     border-bottom: 1px solid var(--border);
   }
@@ -168,14 +168,14 @@
 
   .col-header-row {
     display: grid;
-    grid-template-columns: 44px minmax(240px, 1.4fr) minmax(115px, 1fr) minmax(115px, 1fr) 128px minmax(115px, 1fr) minmax(115px, 1fr) 128px;
-    min-width: 1080px;
+    grid-template-columns: 44px minmax(240px, 1.4fr) minmax(115px, 1fr) minmax(115px, 1fr) 136px minmax(115px, 1fr) minmax(115px, 1fr) 136px;
+    min-width: 1100px;
     background: var(--surface2);
     border-bottom: 2px solid var(--border);
   }
 
   .ch {
-    padding: 10px 14px;
+    padding: 10px 16px;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.07em;
@@ -189,8 +189,8 @@
 
   .ratio-row {
     display: grid;
-    grid-template-columns: 44px minmax(240px, 1.4fr) minmax(115px, 1fr) minmax(115px, 1fr) 128px minmax(115px, 1fr) minmax(115px, 1fr) 128px;
-    min-width: 1080px;
+    grid-template-columns: 44px minmax(240px, 1.4fr) minmax(115px, 1fr) minmax(115px, 1fr) 136px minmax(115px, 1fr) minmax(115px, 1fr) 136px;
+    min-width: 1100px;
     border-bottom: 1px solid var(--border);
     transition: background 0.1s;
   }
@@ -199,7 +199,7 @@
   .ratio-row:hover { background: rgba(255,255,255,0.025); }
 
   .cell {
-    padding: 14px 14px;
+    padding: 14px 16px;
     display: flex;
     align-items: center;
   }
@@ -216,6 +216,7 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
+    text-align: left;
     gap: 3px;
   }
 
@@ -229,6 +230,7 @@
     font-size: 11px;
     color: var(--muted);
     line-height: 1.4;
+    text-align: left;
   }
 
   .cell-val {
@@ -248,15 +250,14 @@
     color: var(--muted);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
   }
 
   .plat-src { font-size: 11px; color: #54617a; }
 
-  .cell-match { justify-content: center; padding: 14px 12px; }
+  .cell-match { justify-content: center; padding: 14px 14px; }
 
   .cell-c-start { border-left: 2px solid var(--accent-dim); }
 
@@ -483,14 +484,14 @@
     <div class="crit-box crit-match">
       <div class="crit-badge-wrap">
         <span class="badge badge-match">🟢 Match (Green)</span>
-        <span class="crit-thresh">&le; &plusmn;1.0% diff <small>(ya &le;0.05 abs)</small></span>
+        <span class="crit-thresh">&le; &plusmn;1.0% diff</span>
       </div>
       <div class="crit-desc">Exact / identical formula match. Platform methodology ke saath 100% consistent.</div>
     </div>
     <div class="crit-box crit-close">
       <div class="crit-badge-wrap">
         <span class="badge badge-close">🟡 Close (Yellow/Orange)</span>
-        <span class="crit-thresh">&plusmn;1.0% to &plusmn;5.0% <small>(ya &le;0.50 abs)</small></span>
+        <span class="crit-thresh">&plusmn;1.0% to &plusmn;5.0% diff</span>
       </div>
       <div class="crit-desc">Minor platform timing / rounding tolerance (e.g. price sync timing, share count date).</div>
     </div>
@@ -809,17 +810,18 @@ var state = { source:'tijori', company:'RELIANCE', basis:'TTM' };
 function classify(ours, plat, ratio) {
   if (ours == null || plat == null) return 'na';
   var diff = Math.abs(ours - plat);
-  var pct = (plat !== 0) ? (diff / Math.abs(plat)) * 100 : diff * 100;
+  if (plat === 0) {
+    if (diff <= 0.01) return 'match';
+    if (diff <= 0.05) return 'close';
+    return 'alag';
+  }
+  var pct = (diff / Math.abs(plat)) * 100;
 
-  // 🟢 Green (Match): diff <= 1.0% OR diff <= 0.05 absolute (low decimal precision)
-  if (pct <= 1.0 || diff <= 0.05) {
-    return 'match';
-  }
-  // 🟡 Yellow/Orange (Close): diff <= 5.0% OR diff <= 0.50 absolute
-  if (pct <= 5.0 || diff <= 0.50) {
-    return 'close';
-  }
-  // 🔴 Red (Alag): diff > 5.0%
+  // 🟢 Green (Match): |diff %| <= 1.0%
+  if (pct <= 1.0) return 'match';
+  // 🟡 Yellow/Orange (Close): 1.0% < |diff %| <= 5.0%
+  if (pct <= 5.0) return 'close';
+  // 🔴 Red (Alag): |diff %| > 5.0%
   return 'alag';
 }
 
