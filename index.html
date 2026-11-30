@@ -917,8 +917,8 @@ function render() {
     var naS = (isNW && nmIds.indexOf(r.id)>=0) ? 'NM' : '—';
     var naC = (isNW && nmIds.indexOf(r.id)>=0) ? 'NM' : '—';
 
-    var dimS = (state.status !== 'all' && clsS !== state.status) ? ' cell-dimmed' : '';
-    var dimC = (state.status !== 'all' && clsC !== state.status) ? ' cell-dimmed' : '';
+    var showS = (state.status === 'all' || clsS === state.status);
+    var showC = (state.status === 'all' || clsC === state.status);
 
     html += '<div class="ratio-row">';
     html +=   '<div class="cell cell-num">'+r.num+'</div>';
@@ -927,13 +927,13 @@ function render() {
     html +=     '<span class="ratio-formula">'+r.formula+'</span>';
     html +=   '</div>';
     // Standalone
-    html +=   '<div class="cell cell-val'+(ourS==null?' na':'')+dimS+'" style="border-left:1px solid var(--border);">'+fmtVal(ourS,r,naS)+'</div>';
-    html +=   '<div class="cell cell-platform'+dimS+'">'+platHtml(pv,r)+'</div>';
-    html +=   '<div class="cell cell-match'+dimS+'">'+badgeHtml(clsS, ourS, pv)+'</div>';
+    html +=   '<div class="cell cell-val'+(showS && ourS==null?' na':'')+'" style="border-left:1px solid var(--border);">'+(showS ? fmtVal(ourS,r,naS) : '')+'</div>';
+    html +=   '<div class="cell cell-platform">'+(showS ? platHtml(pv,r) : '')+'</div>';
+    html +=   '<div class="cell cell-match">'+(showS ? badgeHtml(clsS, ourS, pv) : '')+'</div>';
     // Consolidated
-    html +=   '<div class="cell cell-val'+(ourC==null?' na':'')+' cell-c-start'+dimC+'">'+fmtVal(ourC,r,naC)+'</div>';
-    html +=   '<div class="cell cell-platform'+dimC+'">'+platHtml(pv,r)+'</div>';
-    html +=   '<div class="cell cell-match'+dimC+'">'+badgeHtml(clsC, ourC, pv)+'</div>';
+    html +=   '<div class="cell cell-val'+(showC && ourC==null?' na':'')+' cell-c-start">'+(showC ? fmtVal(ourC,r,naC) : '')+'</div>';
+    html +=   '<div class="cell cell-platform">'+(showC ? platHtml(pv,r) : '')+'</div>';
+    html +=   '<div class="cell cell-match">'+(showC ? badgeHtml(clsC, ourC, pv) : '')+'</div>';
     html += '</div>';
   }
 
