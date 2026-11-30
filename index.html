@@ -195,6 +195,36 @@
     transition: background 0.1s;
   }
 
+  .filtered-header-row,
+  .filtered-row {
+    display: grid;
+    grid-template-columns: 52px 130px minmax(260px, 1.6fr) minmax(130px, 1fr) minmax(130px, 1fr) 156px;
+    min-width: 860px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+
+  .filtered-header-row {
+    background: var(--surface2);
+    border-bottom: 2px solid var(--border);
+  }
+
+  .filtered-row:last-child { border-bottom: none; }
+  .filtered-row:hover { background: rgba(255,255,255,0.025); }
+
+  .basis-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .basis-s { background: rgba(148,163,184,0.12); color: #cbd5e1; }
+  .basis-c { background: rgba(91,106,240,0.18); color: #a5b4fc; }
+
   .ratio-row:last-child { border-bottom: none; }
   .ratio-row:hover { background: rgba(255,255,255,0.025); }
 
@@ -532,14 +562,14 @@
   </div>
 </div>
 
-<div class="table-wrap">
-  <div class="section-header-row">
+<div class="table-wrap" id="table-wrap">
+  <div class="section-header-row" id="dual-section-hdr">
     <div></div>
     <div></div>
     <div class="sh-panel">STANDALONE</div>
     <div class="sh-panel consolidated">CONSOLIDATED</div>
   </div>
-  <div class="col-header-row">
+  <div class="col-header-row" id="dual-col-hdr">
     <div class="ch center">#</div>
     <div class="ch">RATIO AUR HUMARA FORMULA</div>
     <div class="ch bl">HUMARA</div>
@@ -547,6 +577,14 @@
     <div class="ch center">MATCH</div>
     <div class="ch bl2">HUMARA</div>
     <div class="ch" id="col-plat-c">TIJORI</div>
+    <div class="ch center">MATCH</div>
+  </div>
+  <div class="filtered-header-row" id="filtered-col-hdr" style="display:none;">
+    <div class="ch center">#</div>
+    <div class="ch">BASIS</div>
+    <div class="ch">RATIO AUR HUMARA FORMULA</div>
+    <div class="ch bl">HUMARA</div>
+    <div class="ch" id="col-plat-f">TIJORI</div>
     <div class="ch center">MATCH</div>
   </div>
   <div id="table-body"></div>
@@ -891,6 +929,12 @@ function render() {
 
   document.getElementById('col-plat-s').textContent = sName.toUpperCase();
   document.getElementById('col-plat-c').textContent = sName.toUpperCase();
+  document.getElementById('col-plat-f').textContent = sName.toUpperCase();
+
+  var isFiltered = (state.status !== 'all');
+  document.getElementById('dual-section-hdr').style.display = isFiltered ? 'none' : 'grid';
+  document.getElementById('dual-col-hdr').style.display = isFiltered ? 'none' : 'grid';
+  document.getElementById('filtered-col-hdr').style.display = isFiltered ? 'grid' : 'none';
 
   var matchS=0, totalS=0, closeS=0;
   var matchC=0, totalC=0, closeC=0;
@@ -908,33 +952,49 @@ function render() {
     if (ourC != null && pv != null) { totalC++; if(clsC==='match') matchC++; if(clsC==='close') closeC++; }
     if (ourS != null && pv != null) { totalS++; if(clsS==='match') matchS++; if(clsS==='close') closeS++; }
 
-    if (state.status !== 'all' && clsS !== state.status && clsC !== state.status) {
-      continue;
-    }
-
     var isNW = comp.flags.indexOf('negative_net_worth') >= 0;
     var nmIds = ['M4','M5','M7','M9'];
     var naS = (isNW && nmIds.indexOf(r.id)>=0) ? 'NM' : '—';
     var naC = (isNW && nmIds.indexOf(r.id)>=0) ? 'NM' : '—';
 
-    var showS = (state.status === 'all' || clsS === state.status);
-    var showC = (state.status === 'all' || clsC === state.status);
-
-    html += '<div class="ratio-row">';
-    html +=   '<div class="cell cell-num">'+r.num+'</div>';
-    html +=   '<div class="cell cell-label">';
-    html +=     '<span class="ratio-name">'+r.name+'</span>';
-    html +=     '<span class="ratio-formula">'+r.formula+'</span>';
-    html +=   '</div>';
-    // Standalone
-    html +=   '<div class="cell cell-val'+(showS && ourS==null?' na':'')+'" style="border-left:1px solid var(--border);">'+(showS ? fmtVal(ourS,r,naS) : '')+'</div>';
-    html +=   '<div class="cell cell-platform">'+(showS ? platHtml(pv,r) : '')+'</div>';
-    html +=   '<div class="cell cell-match">'+(showS ? badgeHtml(clsS, ourS, pv) : '')+'</div>';
-    // Consolidated
-    html +=   '<div class="cell cell-val'+(showC && ourC==null?' na':'')+' cell-c-start">'+(showC ? fmtVal(ourC,r,naC) : '')+'</div>';
-    html +=   '<div class="cell cell-platform">'+(showC ? platHtml(pv,r) : '')+'</div>';
-    html +=   '<div class="cell cell-match">'+(showC ? badgeHtml(clsC, ourC, pv) : '')+'</div>';
-    html += '</div>';
+    if (!isFiltered) {
+      html += '<div class="ratio-row">';
+      html +=   '<div class="cell cell-num">'+r.num+'</div>';
+      html +=   '<div class="cell cell-label">';
+      html +=     '<span class="ratio-name">'+r.name+'</span>';
+      html +=     '<span class="ratio-formula">'+r.formula+'</span>';
+      html +=   '</div>';
+      // Standalone
+      html +=   '<div class="cell cell-val'+(ourS==null?' na':'')+'" style="border-left:1px solid var(--border);">'+fmtVal(ourS,r,naS)+'</div>';
+      html +=   '<div class="cell cell-platform">'+platHtml(pv,r)+'</div>';
+      html +=   '<div class="cell cell-match">'+badgeHtml(clsS, ourS, pv)+'</div>';
+      // Consolidated
+      html +=   '<div class="cell cell-val'+(ourC==null?' na':'')+' cell-c-start">'+fmtVal(ourC,r,naC)+'</div>';
+      html +=   '<div class="cell cell-platform">'+platHtml(pv,r)+'</div>';
+      html +=   '<div class="cell cell-match">'+badgeHtml(clsC, ourC, pv)+'</div>';
+      html += '</div>';
+    } else {
+      if (clsS === state.status) {
+        html += '<div class="filtered-row">';
+        html +=   '<div class="cell cell-num">'+r.num+'</div>';
+        html +=   '<div class="cell"><span class="basis-pill basis-s">Standalone</span></div>';
+        html +=   '<div class="cell cell-label"><span class="ratio-name">'+r.name+'</span><span class="ratio-formula">'+r.formula+'</span></div>';
+        html +=   '<div class="cell cell-val" style="border-left:1px solid var(--border);">'+fmtVal(ourS,r,naS)+'</div>';
+        html +=   '<div class="cell cell-platform">'+platHtml(pv,r)+'</div>';
+        html +=   '<div class="cell cell-match">'+badgeHtml(clsS, ourS, pv)+'</div>';
+        html += '</div>';
+      }
+      if (clsC === state.status) {
+        html += '<div class="filtered-row">';
+        html +=   '<div class="cell cell-num">'+r.num+'</div>';
+        html +=   '<div class="cell"><span class="basis-pill basis-c">Consolidated</span></div>';
+        html +=   '<div class="cell cell-label"><span class="ratio-name">'+r.name+'</span><span class="ratio-formula">'+r.formula+'</span></div>';
+        html +=   '<div class="cell cell-val" style="border-left:1px solid var(--border);">'+fmtVal(ourC,r,naC)+'</div>';
+        html +=   '<div class="cell cell-platform">'+platHtml(pv,r)+'</div>';
+        html +=   '<div class="cell cell-match">'+badgeHtml(clsC, ourC, pv)+'</div>';
+        html += '</div>';
+      }
+    }
   }
 
   if (!html) {
