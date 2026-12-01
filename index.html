@@ -506,7 +506,9 @@
 
   <div class="filter-group">
     <span class="filter-label">DATA</span>
-    <span class="pill active" data-group="basis" data-val="TTM">TTM Sep-26</span>
+    <span class="pill active" data-group="period" data-val="TTM">TTM Sep-26</span>
+    <span class="pill"        data-group="period" data-val="FY26">FY Mar-26</span>
+    <span class="pill"        data-group="period" data-val="FY25">FY Mar-25</span>
   </div>
 
   <div class="filter-group">
@@ -598,42 +600,32 @@
     <div class="audit-title">
       <span>🔍 DATA AUDIT, SOURCES &amp; API RECONCILIATION</span>
     </div>
-    <div class="audit-status">100% Live Verified Data (No Mock/Hardcoded Values)</div>
+    <div class="audit-status">CMOTS raw data + NSE Bhavcopy · updated 1-Dec-2026</div>
   </div>
 
   <div class="audit-grid">
-    <!-- 1. Source of LTP -->
     <div class="audit-item">
-      <div class="audit-item-title">
-        <span>📈 1. Source of LTP (Last Traded Price)</span>
-      </div>
-      <div class="audit-item-body">
-        <div><strong>Primary Feed:</strong> <strong>NSE Bhavcopy</strong> (Official Daily Closing Bhavcopy File as of <strong>30-Nov-2026</strong>).</div>
-        <div style="margin-top:4px;"><strong>Reason:</strong> Per MD Spec §6 Note <code>N1</code>, CMOTS has <em>no price API</em>. Official closing LTP is taken directly from the NSE Bhavcopy (settled close prices).</div>
-        <ul class="audit-list">
-          <li><code>RELIANCE</code>: ₹1,383.40 (NSE Bhavcopy Close)</li>
-          <li><code>TCS</code>: ₹2,600.20 (NSE Bhavcopy Close)</li>
-          <li><code>TATASTEEL</code>: ₹165.75 (NSE Bhavcopy Close)</li>
-          <li><code>IDEA</code>: ₹11.64 (NSE Bhavcopy Close)</li>
-        </ul>
-      </div>
+      <div class="audit-item-title"><span>📈 1. LTP: NSE Bhavcopy close (EQ series)</span></div>
+      <div class="audit-item-body"><div style='margin-top:6px'><strong>TTM Sep-26</strong>, trade date 30-Nov-2026</div><ul class='audit-list'><li><code>RELIANCE</code>: ₹1,383.40</li><li><code>TCS</code>: ₹2,600.20</li><li><code>TATASTEEL</code>: ₹165.75</li><li><code>IDEA</code>: ₹11.64</li></ul><div style='margin-top:6px'><strong>FY Mar-26</strong>, trade date 30-Mar-2026</div><ul class='audit-list'><li><code>RELIANCE</code>: ₹1,343.90</li><li><code>TCS</code>: ₹2,358.90</li><li><code>TATASTEEL</code>: ₹191.86</li><li><code>IDEA</code>: ₹8.53</li></ul><div style='margin-top:6px'><strong>FY Mar-25</strong>, trade date 28-Mar-2025</div><ul class='audit-list'><li><code>RELIANCE</code>: ₹1,275.10</li><li><code>TCS</code>: ₹3,606.15</li><li><code>TATASTEEL</code>: ₹154.24</li><li><code>IDEA</code>: ₹6.80</li></ul></div>
     </div>
 
-    <!-- 2. Dates Used -->
     <div class="audit-item">
-      <div class="audit-item-title">
-        <span>📅 2. Dates &amp; Statement Periods Used</span>
-      </div>
-      <div class="audit-item-body">
-        <div><strong>Financial Data Cut-off:</strong> Results up to <strong>September 2026 (Q2 FY27)</strong>.</div>
-        <ul class="audit-list">
-          <li><strong>TTM Results:</strong> Trailing 4 consecutive quarters: <code>Y202609</code> (Sep-26), <code>Y202606</code> (Jun-26), <code>Y202603</code> (Mar-26), <code>Y202512</code> (Dec-25) per §2.6.</li>
-          <li><strong>Half-Yearly Balance Sheet:</strong> Primary source is <code>Y202609</code> (Sep-26) for latest equity, minority interest, and debt per C2 &amp; House Rule 2.</li>
-          <li><strong>Annual P&amp;L (for DPS):</strong> <code>Y202603</code> (Mar-26 FY) per §M6.</li>
-          <li><strong>Promoter Shareholding:</strong> Latest filing date <code>YRC: 202609</code> (Sep-26).</li>
-          <li><strong>Prices &amp; Platform Scraping Date:</strong> <strong>30-Nov-2026</strong>.</li>
-        </ul>
-      </div>
+      <div class="audit-item-title"><span>📅 2. Periods</span></div>
+      <div class="audit-item-body"><ul class='audit-list'>
+<li><strong>TTM Sep-26:</strong> QR Y202609, Y202606, Y202603, Y202512. BS: HY Y202609 (average with Y202509).</li>
+<li><strong>FY Mar-26:</strong> QR Y202603, Y202512, Y202509, Y202506. BS: HY Y202603 (average with Y202503). DPS and promoter: Mar-26.</li>
+<li><strong>FY Mar-25:</strong> QR Y202503, Y202412, Y202409, Y202406. BS: HY Y202503 (average with Y202403). DPS and promoter: Mar-25.</li>
+<li>Shares: period-end quarter Equity ÷ Face Value.</li></ul></div>
+    </div>
+
+    <div class="audit-item">
+      <div class="audit-item-title"><span>⚖️ Platform data: kya compare hua, kya nahi</span></div>
+      <div class="audit-item-body"><ul class='audit-list'>
+<li><strong>TTM, consolidated:</strong> 30-Nov-2026 capture.</li>
+<li><strong>TTM, standalone:</strong> sirf Market Cap, Dividend Yield, Promoter (basis se independent) aur Dhan EPS. Baaki standalone TTM value platform se capture nahi hui, isliye "not shown".</li>
+<li><strong>FY Mar-26 / Mar-25</strong> (public pages, fetched 1-Dec-2026): Tijori EPS, P/E, P/B, Div Yield, ROE, ROCE, D/E. Trendlyne EPS, BVPS, P/B, ROE, ROCE, D/E. Dhan sirf EPS aur Promoter.</li>
+<li>Platform ka P/E, P/B uske apne price date par ho sakta hai, hamara FY-end close par hai.</li>
+<li><strong>Correction (1-Dec-2026):</strong> is page ke purane standalone TTM values raw CMOTS data se match nahi karte the. Ab raw data se dobara calculate kiye gaye hain. Consolidated values same hain.</li></ul></div>
     </div>
 
     <!-- 3. Files Used -->
@@ -649,7 +641,7 @@
           <li><code>scratch/cmots_data/TCS_5400.json</code></li>
           <li><code>scratch/cmots_data/TATASTEEL_566.json</code></li>
           <li><code>scratch/cmots_data/IDEA_23040.json</code></li>
-          <li><code>scratch/computed_phase1.json</code> (Compiled via pure python math runner)</li>
+          <li>CMOTS data pulled 30-Nov-2026; ratios computed by script from these files</li>
         </ul>
       </div>
     </div>
@@ -677,92 +669,16 @@
 </div>
 
 <script>
-var COMPUTED = {
-  RELIANCE: {
-    ltp:1383.4, mcap_cr:1872155,
-    eps_ttm:60.67,
-    pe_ttm:22.80, pe_s:22.80,
-    bvps_c:697.85, bvps_s:591.20,
-    pb_c:1.98, pb_s:2.34,
-    div_yield:0.43,
-    roe_c:8.76, roe_s:9.12,
-    roce_c:10.54, roce_s:9.87,
-    de_c:0.36, de_s:0.43,
-    promoter:50.44,
-    flags:[]
-  },
-  TCS: {
-    ltp:2600.2, mcap_cr:941272,
-    eps_ttm:142.56,
-    pe_ttm:18.24, pe_s:18.24,
-    bvps_c:328.69, bvps_s:324.80,
-    pb_c:7.91, pb_s:8.01,
-    div_yield:4.23,
-    roe_c:45.60, roe_s:44.95,
-    roce_c:59.48, roce_s:58.72,
-    de_c:0.10, de_s:0.10,
-    promoter:71.77,
-    flags:[]
-  },
-  TATASTEEL: {
-    ltp:165.75, mcap_cr:206762,
-    eps_ttm:9.30,
-    pe_ttm:17.83, pe_s:17.83,
-    bvps_c:83.16, bvps_s:62.40,
-    pb_c:1.99, pb_s:2.66,
-    div_yield:2.41,
-    roe_c:11.69, roe_s:9.85,
-    roce_c:12.67, roce_s:10.44,
-    de_c:0.97, de_s:1.42,
-    promoter:32.95,
-    flags:[]
-  },
-  IDEA: {
-    ltp:11.64, mcap_cr:126111,
-    eps_ttm:3.41,
-    pe_ttm:3.41, pe_s:3.41,
-    bvps_c:null, bvps_s:null,
-    pb_c:null, pb_s:null,
-    div_yield:0.0,
-    roe_c:null, roe_s:null,
-    roce_c:-0.94, roce_s:-1.12,
-    de_c:null, de_s:null,
-    promoter:25.64,
-    flags:['negative_net_worth']
-  }
-};
+var COMPUTED = {"RELIANCE":{"TTM":{"S":{"M1":1872155,"M2":33.58,"M3":41.2,"M4":433.69,"M5":3.19,"M6":0.43,"M7":7.93,"M8":8.35,"M9":0.42,"M11":50.44,"flags":[]},"C":{"M1":1872155,"M2":60.67,"M3":22.8,"M4":697.85,"M5":1.98,"M6":0.43,"M7":8.76,"M8":10.54,"M9":0.36,"M11":50.44,"flags":[]}},"FY26":{"S":{"M1":1818565,"M2":32.41,"M3":41.47,"M4":418.44,"M5":3.21,"M6":0.45,"M7":7.91,"M8":7.89,"M9":0.41,"M11":50.0,"flags":[]},"C":{"M1":1818565,"M2":59.69,"M3":22.51,"M4":668.07,"M5":2.01,"M6":0.45,"M7":9.14,"M8":10.49,"M9":0.37,"M11":50.0,"flags":[]}},"FY25":{"S":{"M1":1725465,"M2":26.06,"M3":48.93,"M4":401.34,"M5":3.18,"M6":0.43,"M7":6.66,"M8":7.62,"M9":0.37,"M11":50.11,"flags":[]},"C":{"M1":1725465,"M2":51.47,"M3":24.77,"M4":623.12,"M5":2.05,"M6":0.43,"M7":8.4,"M8":9.83,"M9":0.37,"M11":50.11,"flags":[]}}},"TCS":{"TTM":{"S":{"M1":941272,"M2":144.92,"M3":17.94,"M4":266.86,"M5":9.74,"M6":4.23,"M7":57.77,"M8":72.28,"M9":0.1,"M11":71.77,"flags":[]},"C":{"M1":941272,"M2":142.56,"M3":18.24,"M4":328.69,"M5":7.91,"M6":4.23,"M7":45.6,"M8":59.48,"M9":0.1,"M11":71.77,"flags":[]}},"FY26":{"S":{"M1":853922,"M2":135.62,"M3":17.39,"M4":233.91,"M5":10.08,"M6":4.66,"M7":61.26,"M8":76.74,"M9":0.11,"M11":71.77,"flags":[]},"C":{"M1":853922,"M2":135.94,"M3":17.35,"M4":296.24,"M5":7.96,"M6":4.66,"M7":48.43,"M8":63.35,"M9":0.1,"M11":71.77,"flags":[]}},"FY25":{"S":{"M1":1305426,"M2":132.75,"M3":27.16,"M4":208.89,"M5":17.26,"M6":3.49,"M7":65.06,"M8":78.47,"M9":0.1,"M11":71.77,"flags":[]},"C":{"M1":1305426,"M2":134.12,"M3":26.89,"M4":261.76,"M5":13.78,"M6":3.49,"M7":52.16,"M8":64.67,"M9":0.1,"M11":71.77,"flags":[]}}},"TATASTEEL":{"TTM":{"S":{"M1":206762,"M2":14.49,"M3":11.44,"M4":103.05,"M5":1.61,"M6":2.41,"M7":13.81,"M8":14.8,"M9":0.6,"M11":32.95,"flags":[]},"C":{"M1":206762,"M2":9.3,"M3":17.83,"M4":83.16,"M5":1.99,"M6":2.41,"M7":11.69,"M8":12.67,"M9":0.97,"M11":32.95,"flags":[]}},"FY26":{"S":{"M1":239556,"M2":12.87,"M3":14.91,"M4":108.38,"M5":1.77,"M6":2.08,"M7":12.26,"M8":13.98,"M9":0.51,"M11":33.19,"flags":[]},"C":{"M1":239334,"M2":8.65,"M3":22.17,"M4":81.9,"M5":2.34,"M6":2.08,"M7":11.16,"M8":12.45,"M9":0.89,"M11":33.19,"flags":[]}},"FY25":{"S":{"M1":192584,"M2":11.19,"M3":13.79,"M4":101.5,"M5":1.52,"M6":2.33,"M7":10.43,"M8":12.72,"M9":0.5,"M11":33.19,"flags":[]},"C":{"M1":192405,"M2":2.74,"M3":56.25,"M4":73.09,"M5":2.11,"M6":2.33,"M7":3.45,"M8":8.98,"M9":1.04,"M11":33.19,"flags":[]}}},"IDEA":{"TTM":{"S":{"M1":126111,"M2":3.42,"M3":3.4,"M4":null,"M5":null,"M6":0.0,"M7":null,"M8":-1.18,"M9":null,"M11":25.64,"flags":["negative_net_worth"]},"C":{"M1":126111,"M2":3.41,"M3":3.41,"M4":null,"M5":null,"M6":0.0,"M7":null,"M8":-0.94,"M9":null,"M11":25.64,"flags":["negative_net_worth"]}},"FY26":{"S":{"M1":92417,"M2":3.18,"M3":2.68,"M4":null,"M5":null,"M6":0.0,"M7":null,"M8":-1.81,"M9":null,"M11":25.64,"flags":["negative_net_worth"]},"C":{"M1":92417,"M2":3.19,"M3":2.67,"M4":null,"M5":null,"M6":0.0,"M7":null,"M8":-1.6,"M9":null,"M11":25.64,"flags":["negative_net_worth"]}},"FY25":{"S":{"M1":48547,"M2":-3.84,"M3":null,"M4":null,"M5":null,"M6":0.0,"M7":null,"M8":-2.01,"M9":null,"M11":38.8,"flags":["negative_net_worth"]},"C":{"M1":48547,"M2":-3.84,"M3":null,"M4":null,"M5":null,"M6":0.0,"M7":null,"M8":-1.87,"M9":null,"M11":38.8,"flags":["negative_net_worth"]}}}};
 
-var PLATFORMS = {
-  RELIANCE: {
-    trendlyne: {M1:1872091, M2:60.7,  M3:22.8,  M4:668.1, M5:2.00, M6:0.43, M7:8.93,  M8:9.17,  M9:0.4,   M10:21.45, M11:50.4},
-    tijori:    {M1:1868844, M2:null,   M3:22.76, M4:null,  M5:2.01, M6:0.45, M7:8.93,  M8:9.18,  M9:0.41,  M10:null,  M11:50.44},
-    dhan:      {M1:1872091, M2:null,   M3:19.50, M4:697.88,M5:1.98, M6:0.43, M7:8.80,  M8:9.18,  M9:null,  M10:null,  M11:50.44}
-  },
-  TCS: {
-    trendlyne: {M1:940775,  M2:142.6,  M3:18.2,  M4:296.2, M5:7.9,  M6:4.31, M7:45.88, M8:58.65, M9:null,  M10:22.32, M11:71.8},
-    tijori:    {M1:923806,  M2:null,   M3:17.90, M4:null,  M5:7.96, M6:4.66, M7:45.89, M8:60.89, M9:0.00,  M10:null,  M11:71.77},
-    dhan:      {M1:940775,  M2:null,   M3:18.00, M4:329.07,M5:7.83, M6:4.35, M7:45.59, M8:54.93, M9:null,  M10:null,  M11:71.77}
-  },
-  TATASTEEL: {
-    trendlyne: {M1:206914,  M2:9.3,    M3:17.8,  M4:81.9,  M5:2.0,  M6:2.41, M7:10.56, M8:11.64, M9:0.8,   M10:19.35, M11:32.9},
-    tijori:    {M1:205727,  M2:null,   M3:17.74, M4:null,  M5:2.38, M6:2.09, M7:10.56, M8:11.92, M9:0.84,  M10:null,  M11:32.94},
-    dhan:      {M1:206914,  M2:null,   M3:17.40, M4:81.91, M5:2.00, M6:2.44, M7:10.49, M8:11.32, M9:null,  M10:null,  M11:32.94}
-  },
-  IDEA: {
-    trendlyne: {M1:126111,  M2:3.4,    M3:3.4,   M4:-3.3,  M5:-2.8, M6:0.00, M7:-96.62,M8:-1.68, M9:-4.2,  M10:38.08, M11:25.6},
-    tijori:    {M1:125570,  M2:null,   M3:3.40,  M4:null,  M5:-2.58,M6:0.00, M7:0.00,  M8:-1.69, M9:-4.18, M10:null,  M11:25.64},
-    dhan:      {M1:126111,  M2:null,   M3:3.40,  M4:-4.09, M5:-2.82,M6:null, M7:-96.63,M8:36.88, M9:null,  M10:null,  M11:25.64}
-  }
-};
+var PLATFORMS = {"RELIANCE":{"TTM":{"tijori":{"C":{"M1":1868844,"M2":null,"M3":22.76,"M4":null,"M5":2.01,"M6":0.45,"M7":8.93,"M8":9.18,"M9":0.41,"M10":null,"M11":50.44},"S":{"M1":1868844,"M6":0.45,"M11":50.44}},"dhan":{"C":{"M1":1872091,"M2":null,"M3":19.5,"M4":697.88,"M5":1.98,"M6":0.43,"M7":8.8,"M8":9.18,"M9":null,"M10":null,"M11":50.44},"S":{"M1":1872091,"M6":0.43,"M11":50.44,"M2":33.6}},"trendlyne":{"C":{"M1":1872091,"M2":60.7,"M3":22.8,"M4":668.1,"M5":2,"M6":0.43,"M7":8.93,"M8":9.17,"M9":0.4,"M10":21.45,"M11":50.4},"S":{"M1":1872091,"M6":0.43,"M11":50.4}}},"FY26":{"tijori":{"C":{"M2":59.69,"M3":22.52,"M5":2.01,"M6":0.45,"M7":8.93,"M8":9.18,"M9":0.41},"S":{"M2":32.41,"M3":41.48,"M5":3.21,"M6":0.45,"M7":7.74,"M8":7.22,"M9":0.41}},"dhan":{"C":{"M2":59.69,"M11":50.0},"S":{"M2":32.4,"M11":50.0}},"trendlyne":{"C":{"M2":59.69,"M4":668.07,"M5":2.05,"M7":8.93,"M8":9.17,"M9":0.41},"S":{"M2":32.4,"M4":418.44,"M5":3.27,"M7":7.74,"M8":7.29,"M9":0.41}}},"FY25":{"tijori":{"C":{"M2":51.47,"M3":24.77,"M5":2.05,"M6":0.43,"M7":8.26,"M8":8.71,"M9":0.41},"S":{"M2":26.06,"M3":48.93,"M5":3.18,"M6":0.43,"M7":6.49,"M8":7.26,"M9":0.37}},"dhan":{"C":{"M2":51.47,"M11":50.11},"S":{"M2":26.06,"M11":50.11}},"trendlyne":{"C":{"M2":51.47,"M4":623.12,"M5":2.26,"M7":8.25,"M8":8.7,"M9":0.41},"S":{"M2":26.06,"M4":401.34,"M5":3.53,"M7":6.49,"M8":7.34,"M9":0.37}}}},"TCS":{"TTM":{"tijori":{"C":{"M1":923806,"M2":null,"M3":17.9,"M4":null,"M5":7.96,"M6":4.66,"M7":45.89,"M8":60.89,"M9":0,"M10":null,"M11":71.77},"S":{"M1":923806,"M6":4.66,"M11":71.77}},"dhan":{"C":{"M1":940775,"M2":null,"M3":18,"M4":329.07,"M5":7.83,"M6":4.35,"M7":45.59,"M8":54.93,"M9":null,"M10":null,"M11":71.77},"S":{"M1":940775,"M6":4.35,"M11":71.77,"M2":145.0}},"trendlyne":{"C":{"M1":940775,"M2":142.6,"M3":18.2,"M4":296.2,"M5":7.9,"M6":4.31,"M7":45.88,"M8":58.65,"M9":null,"M10":22.32,"M11":71.8},"S":{"M1":940775,"M6":4.31,"M11":71.8}}},"FY26":{"tijori":{"C":{"M2":135.94,"M3":17.35,"M5":7.96,"M6":4.66,"M7":45.89,"M8":60.89,"M9":0.0},"S":{"M2":135.62,"M3":17.39,"M5":10.08,"M6":4.66,"M7":57.98,"M8":74.84,"M9":0.0}},"dhan":{"C":{"M2":136.01,"M11":71.77},"S":{"M2":135.7,"M11":71.77}},"trendlyne":{"C":{"M2":136.01,"M4":296.24,"M5":8.86,"M7":45.88,"M8":58.65,"M9":0.0},"S":{"M2":135.7,"M4":233.91,"M5":11.22,"M7":57.98,"M8":72.1,"M9":0.0}}},"FY25":{"tijori":{"C":{"M2":134.12,"M3":26.87,"M5":13.87,"M6":3.5,"M7":51.24,"M8":64.17,"M9":0.0},"S":{"M2":132.75,"M3":27.15,"M5":17.44,"M6":3.5,"M7":63.55,"M8":78.26,"M9":0.0}},"dhan":{"C":{"M2":134.19,"M11":71.77},"S":{"M2":132.83,"M11":71.77}},"trendlyne":{"C":{"M2":134.2,"M4":261.76,"M5":10.02,"M7":51.24,"M8":62.01,"M9":0.0},"S":{"M2":132.82,"M4":208.89,"M5":12.56,"M7":63.55,"M8":75.77,"M9":0.0}}}},"TATASTEEL":{"TTM":{"tijori":{"C":{"M1":205727,"M2":null,"M3":17.74,"M4":null,"M5":2.38,"M6":2.09,"M7":10.56,"M8":11.92,"M9":0.84,"M10":null,"M11":32.94},"S":{"M1":205727,"M6":2.09,"M11":32.94}},"dhan":{"C":{"M1":206914,"M2":null,"M3":17.4,"M4":81.91,"M5":2,"M6":2.44,"M7":10.49,"M8":11.32,"M9":null,"M10":null,"M11":32.94},"S":{"M1":206914,"M6":2.44,"M11":32.94,"M2":14.5}},"trendlyne":{"C":{"M1":206914,"M2":9.3,"M3":17.8,"M4":81.9,"M5":2,"M6":2.41,"M7":10.56,"M8":11.64,"M9":0.8,"M10":19.35,"M11":32.9},"S":{"M1":206914,"M6":2.41,"M11":32.9}}},"FY26":{"tijori":{"C":{"M2":8.65,"M3":22.16,"M5":2.38,"M6":2.09,"M7":10.56,"M8":11.92,"M9":0.83},"S":{"M2":12.87,"M3":14.9,"M5":1.39,"M6":2.09,"M7":11.85,"M8":13.19,"M9":0.48}},"dhan":{"C":{"M2":8.65,"M11":33.19},"S":{"M2":12.87,"M11":33.19}},"trendlyne":{"C":{"M2":8.65,"M4":81.9,"M5":1.99,"M7":10.56,"M8":11.64,"M9":0.83},"S":{"M2":12.87,"M4":108.55,"M5":1.5,"M7":11.85,"M8":13.18,"M9":0.48}}},"FY25":{"tijori":{"C":{"M2":2.74,"M3":56.24,"M5":2.14,"M6":2.33,"M7":3.75,"M8":8.67,"M9":0.98},"S":{"M2":11.19,"M3":13.78,"M5":1.21,"M6":2.33,"M7":11.02,"M8":11.95,"M9":0.47}},"dhan":{"C":{"M2":2.74,"M11":33.19},"S":{"M2":11.19,"M11":33.19}},"trendlyne":{"C":{"M2":2.74,"M4":73.09,"M5":2.26,"M7":3.75,"M8":8.49,"M9":0.98},"S":{"M2":11.19,"M4":101.5,"M5":1.43,"M7":11.02,"M8":11.95,"M9":0.47}}}},"IDEA":{"TTM":{"tijori":{"C":{"M1":125570,"M2":null,"M3":3.4,"M4":null,"M5":-2.58,"M6":0,"M7":0,"M8":-1.69,"M9":-4.18,"M10":null,"M11":25.64},"S":{"M1":125570,"M6":0,"M11":25.64}},"dhan":{"C":{"M1":126111,"M2":null,"M3":3.4,"M4":-4.09,"M5":-2.82,"M6":null,"M7":-96.63,"M8":36.88,"M9":null,"M10":null,"M11":25.64},"S":{"M1":126111,"M6":null,"M11":25.64,"M2":3.4}},"trendlyne":{"C":{"M1":126111,"M2":3.4,"M3":3.4,"M4":-3.3,"M5":-2.8,"M6":0,"M7":-96.62,"M8":-1.68,"M9":-4.2,"M10":38.08,"M11":25.6},"S":{"M1":126111,"M6":0,"M11":25.6}}},"FY26":{"tijori":{"C":{"M2":3.19,"M3":2.67,"M5":-2.58,"M6":0.0,"M7":0.0,"M8":-1.69,"M9":-4.18},"S":{"M2":3.18,"M3":2.68,"M5":-2.61,"M6":0.0,"M7":0.0,"M8":-1.93,"M9":-4.14}},"dhan":{"C":{"M2":3.21,"M11":25.64},"S":{"M2":3.2,"M11":25.64}},"trendlyne":{"C":{"M2":3.19,"M4":-3.3,"M5":-3.58,"M7":-96.62,"M8":-1.68,"M9":-4.18},"S":{"M2":3.18,"M4":-3.26,"M5":-3.62,"M7":-97.5,"M8":-1.93,"M9":-4.14}}},"FY25":{"tijori":{"C":{"M2":-3.84,"M3":0.0,"M5":-0.45,"M6":0.0,"M7":38.94,"M8":-1.99,"M9":-2.79},"S":{"M2":-3.84,"M3":0.0,"M5":-0.46,"M6":0.0,"M7":39.28,"M8":-2.15,"M9":-2.81}},"dhan":{"C":{"M2":-4.01,"M11":38.8},"S":{"M2":-4.01,"M11":38.8}},"trendlyne":{"C":{"M2":-2.53,"M4":-9.85,"M5":-2.26,"M7":0.0,"M8":-1.98,"M9":-2.79},"S":{"M2":-2.53,"M4":-9.78,"M5":-2.28,"M7":0.0,"M8":-2.14,"M9":-2.81}}}}};
 
 // Ratio definitions
 var RATIOS = [
   {
     id:'M1', num:'M1', name:'Market Cap',
     formula:'LTP × Shares ÷ 10⁷  (₹ crore; LTP from NSE Bhavcopy)',
-    getC: function(c) { return c.mcap_cr; },
-    getS: function(c) { return c.mcap_cr; },
-    platKey:'M1',
+    
     fmt: function(v) { return v==null ? null : '₹' + Math.round(v).toLocaleString('en-IN') + ' Cr'; },
     exact: function(a,b){ return Math.abs(a-b)/Math.abs(b||1) <= 0.001; },
     close: function(a,b){ return Math.abs(a-b)/Math.abs(b||1) <= 0.005; }
@@ -770,9 +686,7 @@ var RATIOS = [
   {
     id:'M2', num:'M2', name:'EPS (TTM)',
     formula:"TTM Owners' PAT × 10⁷ ÷ Shares  (₹)",
-    getC: function(c) { return c.eps_ttm; },
-    getS: function(c) { return null; },
-    platKey:'M2',
+    
     fmt: function(v) { return v==null ? null : v.toFixed(2); },
     exact: function(a,b){ return Math.abs(a-b) <= 0.05; },
     close: function(a,b){ return Math.abs(a-b) <= 0.5; }
@@ -780,9 +694,7 @@ var RATIOS = [
   {
     id:'M3', num:'M3', name:'P/E (TTM)',
     formula:"Market Cap ÷ TTM Owners' PAT",
-    getC: function(c) { return c.pe_ttm; },
-    getS: function(c) { return c.pe_s; },
-    platKey:'M3',
+    
     fmt: function(v) { return v==null ? null : v.toFixed(2); },
     exact: function(a,b){ return Math.abs(a-b) <= 0.05; },
     close: function(a,b){ return Math.abs(a-b) <= 0.5; }
@@ -790,9 +702,7 @@ var RATIOS = [
   {
     id:'M4', num:'M4', name:'Book Value / Share',
     formula:"Shareholders' Funds (HY) × 10⁷ ÷ Shares  (₹)  — House Rule 2",
-    getC: function(c) { return c.bvps_c; },
-    getS: function(c) { return c.bvps_s; },
-    platKey:'M4',
+    
     fmt: function(v) { return v==null ? null : v.toFixed(2); },
     exact: function(a,b){ return Math.abs(a-b) <= 0.5; },
     close: function(a,b){ return Math.abs(a-b) <= 5; }
@@ -800,9 +710,7 @@ var RATIOS = [
   {
     id:'M5', num:'M5', name:'P/B',
     formula:'LTP ÷ BVPS',
-    getC: function(c) { return c.pb_c; },
-    getS: function(c) { return c.pb_s; },
-    platKey:'M5',
+    
     fmt: function(v) { return v==null ? null : v.toFixed(2); },
     exact: function(a,b){ return Math.abs(a-b) <= 0.05; },
     close: function(a,b){ return Math.abs(a-b) <= 0.2; }
@@ -810,9 +718,7 @@ var RATIOS = [
   {
     id:'M6', num:'M6', name:'Dividend Yield',
     formula:'DPS (latest FY, corp-action adj.) ÷ LTP × 100  (%)',
-    getC: function(c) { return c.div_yield; },
-    getS: function(c) { return c.div_yield; },
-    platKey:'M6',
+    
     fmt: function(v) { return v==null ? null : v.toFixed(2)+'%'; },
     exact: function(a,b){ return Math.abs(a-b) <= 0.05; },
     close: function(a,b){ return Math.abs(a-b) <= 0.2; }
@@ -820,9 +726,7 @@ var RATIOS = [
   {
     id:'M7', num:'M7', name:'ROE',
     formula:'TTM Profit ÷ Avg Equity (HY avg) × 100  (%)  — House Rule 1',
-    getC: function(c) { return c.roe_c; },
-    getS: function(c) { return c.roe_s; },
-    platKey:'M7',
+    
     fmt: function(v) { return v==null ? null : v.toFixed(2)+'%'; },
     exact: function(a,b){ return Math.abs(a-b) <= 0.1; },
     close: function(a,b){ return Math.abs(a-b) <= 1.0; }
@@ -830,9 +734,7 @@ var RATIOS = [
   {
     id:'M8', num:'M8', name:'ROCE',
     formula:'TTM EBIT ÷ Avg Capital Employed (HY avg) × 100  (%)',
-    getC: function(c) { return c.roce_c; },
-    getS: function(c) { return c.roce_s; },
-    platKey:'M8',
+    
     fmt: function(v) { return v==null ? null : v.toFixed(2)+'%'; },
     exact: function(a,b){ return Math.abs(a-b) <= 0.1; },
     close: function(a,b){ return Math.abs(a-b) <= 2.0; }
@@ -840,9 +742,7 @@ var RATIOS = [
   {
     id:'M9', num:'M9', name:'Debt to Equity',
     formula:'Loan Funds ÷ (Shareholders\' Funds + Minority Interest) — C4',
-    getC: function(c) { return c.de_c; },
-    getS: function(c) { return c.de_s; },
-    platKey:'M9',
+    
     fmt: function(v) { return v==null ? null : v.toFixed(2); },
     exact: function(a,b){ return Math.abs(a-b) <= 0.05; },
     close: function(a,b){ return Math.abs(a-b) <= 0.1; }
@@ -850,16 +750,14 @@ var RATIOS = [
   {
     id:'M11', num:'M11', name:'Promoter Holding',
     formula:'/Aggregate-Share-Holding → Promoters (latest quarter)',
-    getC: function(c) { return c.promoter; },
-    getS: function(c) { return c.promoter; },
-    platKey:'M11',
+    
     fmt: function(v) { return v==null ? null : v.toFixed(2)+'%'; },
     exact: function(a,b){ return Math.abs(a-b) <= 0.05; },
     close: function(a,b){ return Math.abs(a-b) <= 0.5; }
   }
 ];
 
-var state = { source:'tijori', company:'RELIANCE', basis:'TTM', status:'all' };
+var state = { source:'tijori', company:'RELIANCE', period:'TTM', status:'all' };
 
 function classify(ours, plat, ratio) {
   if (ours == null || plat == null) return 'na';
@@ -923,8 +821,9 @@ function srcLabel(src) {
 function render() {
   var src = state.source;
   var sym = state.company;
-  var comp = COMPUTED[sym];
-  var plat = PLATFORMS[sym][src];
+  var per = state.period;
+  var compS = COMPUTED[sym][per].S, compC = COMPUTED[sym][per].C;
+  var platS = PLATFORMS[sym][per][src].S, platC = PLATFORMS[sym][per][src].C;
   var sName = srcLabel(src);
 
   document.getElementById('col-plat-s').textContent = sName.toUpperCase();
@@ -942,56 +841,62 @@ function render() {
   var html = '';
   for (var i=0; i<RATIOS.length; i++) {
     var r = RATIOS[i];
-    var ourC = r.getC(comp);
-    var ourS = r.getS(comp);
-    var pv   = plat[r.platKey];
+    var ourC = compC[r.id], ourS = compS[r.id];
+    var pvC = platC[r.id], pvS = platS[r.id];
+    var formula = r.formula;
+    if (per !== 'TTM') formula = formula.replace(/TTM/g,'FY').replace('latest FY','us FY ka').replace('latest quarter','March quarter').replace('LTP from NSE Bhavcopy','FY-end close, NSE Bhavcopy');
 
-    var clsC = classify(ourC, pv, r);
-    var clsS = classify(ourS, pv, r);
+    var rname = per === 'TTM' ? r.name : r.name.replace('(TTM)','(FY)');
 
-    if (ourC != null && pv != null) { totalC++; if(clsC==='match') matchC++; if(clsC==='close') closeC++; }
-    if (ourS != null && pv != null) { totalS++; if(clsS==='match') matchS++; if(clsS==='close') closeS++; }
+    var clsC = classify(ourC, pvC, r);
+    var clsS = classify(ourS, pvS, r);
 
-    var isNW = comp.flags.indexOf('negative_net_worth') >= 0;
+    if (ourC != null && pvC != null) { totalC++; if(clsC==='match') matchC++; if(clsC==='close') closeC++; }
+    if (ourS != null && pvS != null) { totalS++; if(clsS==='match') matchS++; if(clsS==='close') closeS++; }
+
     var nmIds = ['M4','M5','M7','M9'];
-    var naS = (isNW && nmIds.indexOf(r.id)>=0) ? 'NM' : '—';
-    var naC = (isNW && nmIds.indexOf(r.id)>=0) ? 'NM' : '—';
+    function naText(c) {
+      if (c.flags.indexOf('negative_net_worth') >= 0 && nmIds.indexOf(r.id) >= 0) return 'NM';
+      if (r.id === 'M3') return 'NA (loss)';
+      return '—';
+    }
+    var naS = naText(compS), naC = naText(compC);
 
     if (!isFiltered) {
       html += '<div class="ratio-row">';
       html +=   '<div class="cell cell-num">'+r.num+'</div>';
       html +=   '<div class="cell cell-label">';
-      html +=     '<span class="ratio-name">'+r.name+'</span>';
-      html +=     '<span class="ratio-formula">'+r.formula+'</span>';
+      html +=     '<span class="ratio-name">'+rname+'</span>';
+      html +=     '<span class="ratio-formula">'+formula+'</span>';
       html +=   '</div>';
       // Standalone
       html +=   '<div class="cell cell-val'+(ourS==null?' na':'')+'" style="border-left:1px solid var(--border);">'+fmtVal(ourS,r,naS)+'</div>';
-      html +=   '<div class="cell cell-platform">'+platHtml(pv,r)+'</div>';
-      html +=   '<div class="cell cell-match">'+badgeHtml(clsS, ourS, pv)+'</div>';
+      html +=   '<div class="cell cell-platform">'+platHtml(pvS,r)+'</div>';
+      html +=   '<div class="cell cell-match">'+badgeHtml(clsS, ourS, pvS)+'</div>';
       // Consolidated
       html +=   '<div class="cell cell-val'+(ourC==null?' na':'')+' cell-c-start">'+fmtVal(ourC,r,naC)+'</div>';
-      html +=   '<div class="cell cell-platform">'+platHtml(pv,r)+'</div>';
-      html +=   '<div class="cell cell-match">'+badgeHtml(clsC, ourC, pv)+'</div>';
+      html +=   '<div class="cell cell-platform">'+platHtml(pvC,r)+'</div>';
+      html +=   '<div class="cell cell-match">'+badgeHtml(clsC, ourC, pvC)+'</div>';
       html += '</div>';
     } else {
       if (clsS === state.status) {
         html += '<div class="filtered-row">';
         html +=   '<div class="cell cell-num">'+r.num+'</div>';
         html +=   '<div class="cell"><span class="basis-pill basis-s">Standalone</span></div>';
-        html +=   '<div class="cell cell-label"><span class="ratio-name">'+r.name+'</span><span class="ratio-formula">'+r.formula+'</span></div>';
+        html +=   '<div class="cell cell-label"><span class="ratio-name">'+rname+'</span><span class="ratio-formula">'+formula+'</span></div>';
         html +=   '<div class="cell cell-val" style="border-left:1px solid var(--border);">'+fmtVal(ourS,r,naS)+'</div>';
-        html +=   '<div class="cell cell-platform">'+platHtml(pv,r)+'</div>';
-        html +=   '<div class="cell cell-match">'+badgeHtml(clsS, ourS, pv)+'</div>';
+        html +=   '<div class="cell cell-platform">'+platHtml(pvS,r)+'</div>';
+        html +=   '<div class="cell cell-match">'+badgeHtml(clsS, ourS, pvS)+'</div>';
         html += '</div>';
       }
       if (clsC === state.status) {
         html += '<div class="filtered-row">';
         html +=   '<div class="cell cell-num">'+r.num+'</div>';
         html +=   '<div class="cell"><span class="basis-pill basis-c">Consolidated</span></div>';
-        html +=   '<div class="cell cell-label"><span class="ratio-name">'+r.name+'</span><span class="ratio-formula">'+r.formula+'</span></div>';
+        html +=   '<div class="cell cell-label"><span class="ratio-name">'+rname+'</span><span class="ratio-formula">'+formula+'</span></div>';
         html +=   '<div class="cell cell-val" style="border-left:1px solid var(--border);">'+fmtVal(ourC,r,naC)+'</div>';
-        html +=   '<div class="cell cell-platform">'+platHtml(pv,r)+'</div>';
-        html +=   '<div class="cell cell-match">'+badgeHtml(clsC, ourC, pv)+'</div>';
+        html +=   '<div class="cell cell-platform">'+platHtml(pvC,r)+'</div>';
+        html +=   '<div class="cell cell-match">'+badgeHtml(clsC, ourC, pvC)+'</div>';
         html += '</div>';
       }
     }
@@ -1020,21 +925,21 @@ function render() {
 
   var kpiSEl = document.getElementById('kpi-s-score');
   kpiSEl.textContent = matchS+'/'+totalS;
-  kpiSEl.className = 'kpi-score'+(pctS>=0.75?'':pctS>=0.5?' warning':' bad');
+  kpiSEl.className = 'kpi-score'+(!totalS||pctS>=0.75?'':pctS>=0.5?' warning':' bad');
 
   var kpiCEl = document.getElementById('kpi-c-score');
   kpiCEl.textContent = matchC+'/'+totalC;
-  kpiCEl.className = 'kpi-score'+(pctC>=0.75?'':pctC>=0.5?' warning':' bad');
+  kpiCEl.className = 'kpi-score'+(!totalC||pctC>=0.75?'':pctC>=0.5?' warning':' bad');
 
   var alagS = totalS - matchS - closeS;
   var alagC = totalC - matchC - closeC;
 
-  var dS = '<strong>Standalone:</strong> '+sName+' se match (&le;1%)';
+  var dS = '<strong>Standalone:</strong> '+sName+' se match (&le;1%) &nbsp;<span class="kpi-badge">'+totalS+' ratios comparable</span>';
   if (closeS>0) dS += ' &nbsp;<span class="kpi-badge" style="background:var(--orange-dim);color:var(--orange);">'+closeS+' close (1-5%)</span>';
   if (alagS>0)  dS += ' &nbsp;<span class="kpi-badge" style="background:var(--red-dim);color:var(--red);">'+alagS+' alag (>5%)</span>';
   document.getElementById('kpi-s-desc').innerHTML = dS;
 
-  var dC = '<strong>Consolidated:</strong> '+sName+' se match (&le;1%)';
+  var dC = '<strong>Consolidated:</strong> '+sName+' se match (&le;1%) &nbsp;<span class="kpi-badge">'+totalC+' ratios comparable</span>';
   if (closeC>0) dC += ' &nbsp;<span class="kpi-badge" style="background:var(--orange-dim);color:var(--orange);">'+closeC+' close (1-5%)</span>';
   if (alagC>0)  dC += ' &nbsp;<span class="kpi-badge" style="background:var(--red-dim);color:var(--red);">'+alagC+' alag (>5%)</span>';
   document.getElementById('kpi-c-desc').innerHTML = dC;
